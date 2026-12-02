@@ -1,0 +1,160 @@
+/* AI Automation Lab — Production Readiness Review */
+:root {
+  --paper: #fafbfc;
+  --ink: #14202b;
+  --slate: #556372;
+  --rule: #dce1e6;
+  --pen: #b8262a;
+  --mark: #fff1a8;
+  --code-bg: #f0f3f6;
+  --serif: "Spectral", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --measure: 40rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.1875rem;          /* 19px */
+  line-height: 1.6;
+  font-feature-settings: "kern", "liga", "onum";
+}
+
+a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { color: var(--pen); }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.5rem; }
+.col { max-width: var(--measure); }
+
+/* ---------- header ---------- */
+.site-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 1.5rem 0; border-bottom: 1px solid var(--rule);
+}
+.brand { font-weight: 600; text-decoration: none; font-size: 1.05rem; }
+.site-head nav a { margin-left: 1.25rem; font-size: 1rem; color: var(--slate); }
+
+/* ---------- hero ---------- */
+.hero { padding: 4.5rem 0 4rem; }
+.hero h1 {
+  font-weight: 500; font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.08; letter-spacing: -0.015em; margin: 0 0 1.25rem; max-width: 18ch;
+}
+.lede { font-size: 1.3rem; color: var(--slate); margin: 0 0 2.75rem; max-width: 34rem; }
+
+.review {
+  display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 0 2rem; align-items: start;
+}
+.code {
+  margin: 0; background: var(--code-bg); border-left: 3px solid var(--rule);
+  font-family: var(--mono); font-size: 0.86rem; line-height: 1.75;
+  padding: 1rem 0; overflow-x: auto; color: #2b3a48;
+}
+.code > span { display: grid; grid-template-columns: 2.2em 1fr; padding: 0 1.25rem; white-space: pre; }
+.code > span.file { display: block; }
+.code .ln { color: #9aa6b2; user-select: none; }
+.code .flag { background: var(--mark); box-shadow: inset 3px 0 0 var(--pen); }
+.code .file { color: var(--slate); padding-bottom: 0.4rem; }
+
+.note {
+  position: relative; margin-top: 8.7rem;
+  font-style: italic; color: var(--pen); font-size: 1.12rem; line-height: 1.45;
+  border-top: 2px solid var(--pen); padding-top: 0.6rem;
+}
+.note::before {               /* the pen line back to the flagged code */
+  content: ""; position: absolute; top: -2px; left: -2rem; width: 2rem; border-top: 2px solid var(--pen);
+}
+.note b { font-style: normal; font-weight: 600; display: block; margin-bottom: 0.25rem; }
+
+.hero-actions { margin-top: 3rem; display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; align-items: center; }
+.btn {
+  display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none;
+  padding: 0.8rem 1.4rem; font-size: 1.02rem; font-weight: 500; border-radius: 3px;
+}
+.btn:hover { background: var(--pen); color: #fff; }
+.aside { color: var(--slate); font-size: 1rem; }
+
+/* ---------- sections ---------- */
+section { padding: 3.5rem 0; border-top: 1px solid var(--rule); }
+h2 { font-weight: 500; font-size: 1.85rem; line-height: 1.2; margin: 0 0 1.25rem; letter-spacing: -0.01em; }
+h3 { font-weight: 600; font-size: 1.12rem; margin: 1.75rem 0 0.35rem; }
+p { margin: 0 0 1rem; }
+.muted { color: var(--slate); }
+
+.checks { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2.5rem; }
+.checks li { padding-top: 0.75rem; border-top: 1px solid var(--rule); }
+.checks strong { display: block; font-weight: 600; }
+.checks span { color: var(--slate); font-size: 1.02rem; }
+
+ol.steps { padding-left: 1.4rem; margin: 1rem 0 0; }
+ol.steps li { margin-bottom: 0.9rem; padding-left: 0.4rem; }
+ol.steps li::marker { color: var(--pen); font-weight: 600; }
+
+/* pricing */
+.prices { width: 100%; border-collapse: collapse; margin-top: 1.5rem; font-size: 1.02rem; }
+.prices th, .prices td { text-align: left; vertical-align: top; padding: 1rem 1rem 1rem 0; border-top: 1px solid var(--rule); }
+.prices thead th { font-weight: 600; color: var(--slate); border-top: 0; padding-bottom: 0.5rem; font-size: 0.95rem; }
+.prices .tier { font-weight: 600; font-size: 1.1rem; white-space: nowrap; }
+.prices .amt { white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.prices .was { color: var(--slate); text-decoration: line-through; margin-left: 0.4rem; }
+.prices .founding { display: block; color: var(--pen); font-size: 0.92rem; }
+
+.fit { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+.fit ul { padding-left: 1.2rem; margin: 0.5rem 0 0; }
+.fit li { margin-bottom: 0.45rem; }
+
+details { border-top: 1px solid var(--rule); padding: 0.9rem 0; }
+details:last-of-type { border-bottom: 1px solid var(--rule); }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: 0.6rem 0 0.2rem; color: #2b3a48; }
+
+.contact-line { font-size: 1.3rem; }
+
+/* ---------- footer ---------- */
+.site-foot { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; color: var(--slate); font-size: 0.95rem; }
+.site-foot nav a { margin-right: 1.25rem; color: var(--slate); }
+.site-foot p { margin: 0.75rem 0 0; }
+
+/* ---------- legal pages ---------- */
+.legal { padding: 3rem 0 4rem; }
+.legal h1 { font-weight: 500; font-size: 2.4rem; margin: 0 0 0.5rem; }
+.legal h2 { font-size: 1.35rem; margin: 2.25rem 0 0.6rem; }
+.legal ul { padding-left: 1.2rem; }
+.legal li { margin-bottom: 0.4rem; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 760px) {
+  body { font-size: 1.0625rem; }
+  .hero { padding: 3rem 0 2.75rem; }
+  .review { grid-template-columns: 1fr; }
+  .note { margin-top: 1.25rem; }
+  .note::before { display: none; }
+  .code { font-size: 0.78rem; }
+  .code > span { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .checks, .fit { grid-template-columns: 1fr; gap: 1.25rem; }
+  .prices thead { display: none; }
+  .prices tr { display: block; border-top: 1px solid var(--rule); padding: 0.75rem 0; }
+  .prices td, .prices th { display: block; border: 0; padding: 0.15rem 0; }
+  .site-head nav a { margin-left: 0.9rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .note { animation: pen 700ms 400ms ease-out both; }
+  @keyframes pen { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
+
+@media print {
+  .site-head nav, .hero-actions { display: none; }
+}
+
+.hero { border-top: 0; }
+.fine { margin-top: 1rem; font-size: 1rem; }
+.code > span.ind { text-indent: 2ch; }
+.code .ln { text-indent: 0; }

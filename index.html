@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Production Readiness Review for AI-built apps | AI Automation Lab</title>
+<meta name="description" content="A fixed-price security and reliability review for apps built with Lovable, Bolt, Replit, Cursor and Claude Code. Plain-English report in 5 business days. Prices in USD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site-head">
+  <a class="brand" href="./">AI Automation Lab</a>
+  <nav aria-label="Main">
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <h1 id="hero-title">Your AI wrote the app. I check it before your users find out what it missed.</h1>
+  <p class="lede">A fixed-price Production Readiness Review for founders who built with Lovable, Bolt, Replit, Cursor or Claude Code. A senior engineer reads your code and staging app, then hands you a plain-English report with fixes you can paste straight back into your AI tool.</p>
+
+  <div class="review">
+    <pre class="code" aria-label="Example of a flagged line in an AI-generated file"><span class="file">src/lib/supabase.ts</span><span><span class="ln">1</span>import { createClient } from '@supabase/supabase-js'</span><span><span class="ln">2</span></span><span><span class="ln">3</span>export const supabase = createClient(</span><span class="ind"><span class="ln">4</span>import.meta.env.VITE_SUPABASE_URL,</span><span class="flag ind"><span class="ln">5</span>import.meta.env.VITE_SUPABASE_SERVICE_ROLE_KEY</span><span><span class="ln">6</span>)</span></pre>
+    <p class="note"><b>Critical, line 5</b>This key skips every database rule, and it ships to every visitor's browser. Anyone can read or delete all your users' data.</p>
+  </div>
+
+  <div class="hero-actions">
+    <a class="btn" href="mailto:alphaonbiz@gmail.com?subject=Production%20Readiness%20Review%20waitlist">Join the waitlist</a>
+    <span class="aside">Booking opens soon. 3 founding spots at a reduced price.</span>
+  </div>
+</section>
+
+<section aria-labelledby="why">
+  <div class="col">
+    <h2 id="why">Why AI-built apps need a second look</h2>
+    <p>AI coding tools are good at making features work. They are much less reliable at the parts nobody sees: who is allowed to read which data, where secret keys live, and whether a payment really happened.</p>
+    <p>Those gaps don't show up in a demo. They show up when a stranger opens your browser's developer tools, or when your OpenAI bill arrives. The review finds them before launch, while they're still cheap to fix.</p>
+  </div>
+</section>
+
+<section aria-labelledby="checks">
+  <h2 id="checks">What I check</h2>
+  <p class="col muted">The review covers about 50 specific checks across nine areas. Each problem found is ranked Critical, High, Medium or Low.</p>
+  <ul class="checks">
+    <li><strong>Who can see what</strong><span>Can one user open another user's records? Are admin pages protected on the server, not just hidden in the menu?</span></li>
+    <li><strong>Database rules</strong><span>Supabase Row Level Security and Firebase rules, table by table.</span></li>
+    <li><strong>Secret keys</strong><span>API keys in browser code, in your repo or in its history.</span></li>
+    <li><strong>Payments</strong><span>Stripe webhooks verified, prices set on the server, access granted only after real payment.</span></li>
+    <li><strong>Abuse and runaway costs</strong><span>Rate limits on logins and AI features, so one script can't run up your bill.</span></li>
+    <li><strong>Web basics</strong><span>HTTPS, security headers, CORS, and error pages that don't leak internals.</span></li>
+    <li><strong>Dependencies</strong><span>Packages with known vulnerabilities.</span></li>
+    <li><strong>Operations</strong><span>Backups you've actually restored, error monitoring, separate staging, two-factor sign-in on your accounts.</span></li>
+    <li><strong>Privacy basics</strong><span>What personal data you store, where it goes, and whether your privacy policy matches.</span></li>
+  </ul>
+</section>
+
+<section aria-labelledby="how">
+  <div class="col">
+    <h2 id="how">How it works</h2>
+    <ol class="steps">
+      <li>You fill in a short intake form: your app, your stack and your launch date.</li>
+      <li>You accept the terms and pay. Work starts once you've given me read-only access to your repository, a staging link and two test accounts. I never need access to production or to real customer data.</li>
+      <li>I review the code and the staging app, using automated scanners and a manual walkthrough.</li>
+      <li>Within 5 business days you get the report: the three things to fix first, every finding explained in plain English, step-by-step fixes, and a fix prompt for your AI tool.</li>
+      <li>We walk through it together on a 30-minute call. Then you remove my access.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="pricing" aria-labelledby="pricing-title">
+  <h2 id="pricing-title">Pricing</h2>
+  <p class="col muted">Fixed prices in US dollars (USD). Paid upfront. No hourly billing and no surprises.</p>
+  <table class="prices">
+    <thead><tr><th scope="col">Service</th><th scope="col">Price</th><th scope="col">Turnaround</th><th scope="col">What you get</th></tr></thead>
+    <tbody>
+      <tr>
+        <th scope="row" class="tier">Quick Check</th>
+        <td class="amt">USD $297</td>
+        <td>2 business days</td>
+        <td>The top-10 risk checks run on your app, a 10-minute video walkthrough, and the three most urgent fixes.</td>
+      </tr>
+      <tr>
+        <th scope="row" class="tier">Production Readiness Review</th>
+        <td class="amt">USD $750<span class="founding">USD $500 for the first 3 clients</span></td>
+        <td>5 business days</td>
+        <td>The full review: a written report with every finding ranked by severity, step-by-step fixes, copy-paste fix prompts and a 30-minute call.</td>
+      </tr>
+      <tr>
+        <th scope="row" class="tier">Fix Sprint</th>
+        <td class="amt">From USD $1,500</td>
+        <td>Quoted per job</td>
+        <td>I fix the Critical and High findings for you. Available only after a Review, so the scope is known.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="muted fine">The founding price is offered in exchange for a short written testimonial after delivery. It is limited to the first three Production Readiness Review clients and can't be combined with other offers.</p>
+</section>
+
+<section aria-labelledby="fit">
+  <h2 id="fit">Is this for you?</h2>
+  <div class="fit">
+    <div>
+      <h3>A good fit if</h3>
+      <ul>
+        <li>Your app was built mostly with AI tools</li>
+        <li>You're launching soon, or already have users</li>
+        <li>You take payments or store customer data</li>
+        <li>You want answers in plain English, not a 90-page audit</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Not a fit if</h3>
+      <ul>
+        <li>You handle health records or card numbers directly</li>
+        <li>You need a compliance certificate (SOC 2, HIPAA, PCI)</li>
+        <li>You need a full penetration test</li>
+        <li>You can't provide a staging environment</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq">Questions</h2>
+  <div class="col">
+    <details>
+      <summary>Who does the review?</summary>
+      <p>I do. I'm Jay K Delicana, a software engineer with 13 years of experience building and maintaining production systems. Every review is done personally, not outsourced.</p>
+    </details>
+    <details>
+      <summary>Do you need access to my live app or customer data?</summary>
+      <p>No. I work only with read-only repository access, your staging environment and test accounts you create. Please don't send real customer data.</p>
+    </details>
+    <details>
+      <summary>Is this a guarantee my app is secure?</summary>
+      <p>No review can promise that. This one finds the problems that most often hurt AI-built apps and tells you exactly how to fix them, which greatly reduces your risk at launch. It's a point-in-time review, not a certification.</p>
+    </details>
+    <details>
+      <summary>Will I understand the report if I'm not technical?</summary>
+      <p>Yes. Every finding explains what's wrong, why it matters to your business, and how to fix it, including a prompt you can paste into Lovable, Bolt, Cursor or Claude Code.</p>
+    </details>
+    <details>
+      <summary>What if you can't start on time?</summary>
+      <p>If I can't start within 3 business days of receiving access, you get a full refund. See the <a href="refund.html">refund policy</a>.</p>
+    </details>
+    <details>
+      <summary>How do I pay?</summary>
+      <p>When booking opens, payments are processed securely by Stripe. I never see or store your card number. Prices are in US dollars.</p>
+    </details>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="contact-title">
+  <div class="col">
+    <h2 id="contact-title">Contact</h2>
+    <p class="contact-line"><a href="mailto:alphaonbiz@gmail.com">alphaonbiz@gmail.com</a></p>
+    <p class="muted">I reply within one business day. Bookings are opening soon: email me to join the waitlist and hear first when the founding spots open.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <nav aria-label="Policies">
+    <a href="terms.html">Terms of service</a>
+    <a href="refund.html">Refund policy</a>
+    <a href="privacy.html">Privacy policy</a>
+  </nav>
+  <p>AI Automation Lab is operated by Jay K Delicana, Regina, Saskatchewan, Canada. Contact: <a href="mailto:alphaonbiz@gmail.com">alphaonbiz@gmail.com</a>. All prices are in US dollars (USD).</p>
+</footer>
+
+</div>
+</body>
+</html>
